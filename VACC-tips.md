@@ -12,4 +12,9 @@ e.g.
 srun -B *:7 --pty bash
 ```
 
+# Mount VACC as a folder
+Assuming you are using Linux and have added your public SSH key to VACC. After this command, you can access VACC as if it is a local folder. (However, not super fast.)
+```
+sshfs -o ro -o IdentityFile=~/.ssh/id_rsa <your name>@vacc-user1.uvm.edu:<your path> ~/vacc
+```
 
