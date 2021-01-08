@@ -5,6 +5,7 @@ https://wiki.uvm.edu/w/VACC
 https://slurm.schedmd.com/
 
 # How to only allocate new machines
+(This might be a wrong idea.)
 [About half of](VACC-node-list) the machines in Bluemoon are 10 years old and slow.
 Add `--cores-per-socket 7` or `-B *:7` in your command to avoid all 6-core-per-socket machines.
 e.g. 
