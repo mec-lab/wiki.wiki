@@ -1,3 +1,4 @@
+The command for list all nodes on VACC
 ```bash
 sinfo -o "%n" | xargs -I {} scontrol show node {} | grep -P 'NodeName'
 ```
