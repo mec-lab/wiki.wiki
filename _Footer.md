@@ -1,1 +1,1 @@
-If something is missing here, please tell Sam.
+If something is missing here, please submit an [issue](https://github.com/mec-lab/wiki/issues/new/choose).
