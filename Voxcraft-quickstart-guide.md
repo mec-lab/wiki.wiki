@@ -109,7 +109,33 @@ Now drop into your singularity shell
 If you want to use this elsewhere where you do not have sudo you'll need to scp or commit the image to a repo and get singularity loaded. 
 
 
-#### 5. Tips
+#### 5. Load Singularity on cluster
+
+SSH into the cluster and load Singularity (this only needs to be done once).
+
+`module load singularity`
+
+
+#### 6. Get a GPU node
+
+`srun -p dg-jup --gres=gpu:1 --ntasks=2 --mem=8G --pty bash`
+
+
+#### 7. Run your Singularity image
+...
+
+
+#### 8. Create a slurm script 
+....
+
+
+#### 9. submit a job Singularity image
+
+`sbatch ...`
+
+
+...
+#### 23. Tips
 Chris F. says 
 > checkout singularity-hub such that your images will be built automatically and you can pull your singularity files from anywhere via singularity pull shub:your-repo/your-thing.
 
