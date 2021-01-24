@@ -1,3 +1,25 @@
+# Install the visualizer.
+
+#### 1. On Linux:
+```
+sudo snap install voxcraft-viz
+```
+
+#### 2. On Mac:
+
+Build the project following this [simple tutorial](InstallOnMac.md).
+
+## Run a demo.
+
+There are several demos in the `demos` folder. To view one of those demos, use this command: 
+
+```bash
+voxcraft-viz demos/m190.history
+```
+
+
+***
+
 # Install the simulator.
 
 ## Docker
@@ -28,31 +50,68 @@ docker run -it --gpus all voxcraft-sim
 ```
 
 
-## How to use this docker image on a cluster using Singularity without root
+## Running your Docker image
 
-...
+The [voxcraft-sim docker file](https://github.com/voxcraft/voxcraft-sim/blob/master/Dockerfile) automatically compiles the simulator.
 
-# Install the visualizer.
+The "FROM" line starts from an ubuntu 18.04 image with cuda 10.2 installed. 
+The three RUN commands install necessary packages and screen (which every *nix server should have). 
+The second part gets miniconda setup and the final part gets sim installed. 
+Note we install cmake in conda because 18.04 stock version is old and compiling from scratch takes a long time.
 
-#### 1. On Linux:
+You can run your image in interactive mode mode using the run command which will drop you in the fully isolated linux environment built by the docker file. 
+Note when you exit your container will live on. 
+Read about starting and attaching to containers to get back into your environment (running again will cause a new image to be built and anything you did will not be there).
+
+
+## How to use this docker image without sudo (e.g. on a cluster)
+
+#### 1. Install Singularity 
+
+Install Singularity version 3+ on your local machine, version 2 has a known issue that makes it incompatible with many versions of Ubuntu.
+
+When dropping into a docker container you have root privileges and thus very often essential items like miniconda are installed in /root and other protected directories. 
+
+When using Singularity you are the same unprivileged user you are in your environment (this is why it's used instead of Docker on security conscious HPC clusters). 
+
+Obviously this creates a problem if you wish to modify items in a protected folder, in our case voxcraft-sim or miniconda packages. 
+
+We could fix this by changing the Dockerfile but because this practice is so wide spread it is more appropriate from an architectural standpoint to modify the docker image within a Singularity build file. 
+
+
+#### 2. Modify the Docker image within Singularity
+
+Create a file called "Singularity" and write the following:
 ```
-sudo snap install voxcraft-viz
+Bootstrap: docker
+From: voxcraft-sim
+%post
+    chmod -R o+rX /root
 ```
 
-#### 2. On Mac:
+This assumes you named your image voxcraft-sim as per the instructions. 
+All it's doing is changing the permissions of the root dir.
 
-Build the project following this [simple tutorial](InstallOnMac.md).
 
-# Run a demo.
+#### 3. Build your singularity image on your local machine
 
-There are several demos in the `demos` folder. To view one of those demos, use this command: 
+`sudo singularity build [name-for-your-singularity-image] Singularity` 
 
-```bash
-voxcraft-viz demos/m190.history
-```
+which simply uses the "Singularity" file you just created and filled in to build your image.
 
-# Screenshot
+Now drop into your singularity shell 
 
-![screenshot](https://res.cloudinary.com/canonical/image/fetch/f_auto,q_auto,fl_sanitize,w_819,h_443/https://dashboard.snapcraft.io/site_media/appmedia/2020/05/2_lgb5miW.png)
+`singularity shell [name-for-your-singularity-image]`
+
+
+#### 4. Upload to cluster
+
+If you want to use this elsewhere where you do not have sudo you'll need to scp or commit the image to a repo and get singularity loaded. 
+
+
+#### 5. Tips
+Chris F. says 
+> checkout singularity-hub such that your images will be built automatically and you can pull your singularity files from anywhere via singularity pull shub:your-repo/your-thing.
+
 
 
