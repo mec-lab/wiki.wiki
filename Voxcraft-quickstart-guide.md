@@ -64,7 +64,7 @@ Note when you exit your container will live on.
 Read about starting and attaching to containers to get back into your environment (running again will cause a new image to be built and anything you did will not be there).
 
 
-## How to use this docker image without sudo (e.g. on a cluster)
+## Using Docker without sudo (e.g. on Deepgreen)
 
 #### 1. Install Singularity 
 
