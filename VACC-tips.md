@@ -7,6 +7,8 @@ https://slurm.schedmd.com/
 # How to find a desired version of the software
 VACC uses [spack](https://spack-tutorial.readthedocs.io/en/latest/) to manage packages. There are many spack environments that contain many different versions of software. For example, if we want to use `singularity` 3.x, we can find that like this:
 ```
+$ singularity --version
+-bash: singularity: command not found
 $ module load spack/spack-(now tab twice to see all spack versions on the server, and pick the newer one, in our case, 0.15.4)
 $ spack load singularity(now tab twice to see the versions on server, and pick the version you want, in our case, 3.5.3)
 $ singularity --version
