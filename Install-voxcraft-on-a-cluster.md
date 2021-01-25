@@ -82,7 +82,7 @@ Here is an example script called `submit.sh`. For more information on writing/su
 # change to the directory where script is submitted
 cd ${SLURM_SUBMIT_DIR}
 
-time ./voxcraft-sim -i data/ > results/test.history
+time ./voxcraft-sim -i data/ -o test_results.xml > test.history
 ```
 
 
