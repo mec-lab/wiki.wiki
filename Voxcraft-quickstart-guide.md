@@ -200,5 +200,5 @@ make -j 10
 
 `./voxcraft-sim -i ../demos/basic/ > basic.history`
 
-#### 5. Copy the executables (`voxcraft-sim` and `vx3_node_worker`) to the folder in which you wish to use voxcraft-sim
+#### 5. Copy the executables `voxcraft-sim` and `vx3_node_worker` to the folder in which you wish to use voxcraft-sim
 
