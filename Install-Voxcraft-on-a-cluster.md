@@ -1,4 +1,4 @@
-# Building from source (without Docker)
+# Building from source
 
 #### 1. Log into the cluster
 
@@ -65,7 +65,7 @@ make -j 10
 ***
 
 
-# Using Docker without sudo
+# Using Docker (without sudo)
 
 #### 1. Install Singularity 
 
