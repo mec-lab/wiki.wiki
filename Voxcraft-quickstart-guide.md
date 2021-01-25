@@ -1,8 +1,8 @@
 ## Install the simulator.
 
-### [On your local machine.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-locally)
+#### [1. On your local machine.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-locally)
 
-### [On a cluster.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-on-a-cluster)
+#### [2. On a cluster.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-on-a-cluster)
 
 
 ## Install the visualizer.
@@ -17,7 +17,7 @@ sudo snap install voxcraft-viz
 Build the project following this [simple tutorial](InstallOnMac.md).
 
 
-## Run a demo.
+## Run a demo!
 
 There are several demos in the `demos` folder. To view one of those demos, use this command: 
 
