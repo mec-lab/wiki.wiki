@@ -56,12 +56,39 @@ make -j 10
 
 
 #### 8. Create a slurm script 
-....
+
+Here is an example scrip called `submit.sh`. For more information on writing/submitting jobs on DeepGreen see [here](https://www.uvm.edu/vacc/kb/knowledge-base/write-submit-job-deepgreen/).
+
+```
+#!/bin/bash
+# specify a partition
+#SBATCH --partition=dggpu
+# Request nodes
+#SBATCH --nodes=1
+# Request some processor cores
+#SBATCH --ntasks=4
+# Request GPUs
+#SBATCH --gres=gpu:1
+# Request memory 
+#SBATCH --mem=16G
+# Maximum runtime of 10 minutes
+#SBATCH --time=00:10:00
+# Name of this job
+#SBATCH --job-name=test
+# Output of this job, stderr and stdout are joined by default
+# %x=job-name %j=jobid
+#SBATCH --output=OUT/%x_%j.out
+
+# change to the directory where script is submitted
+cd ${SLURM_SUBMIT_DIR}
+
+time ./voxcraft-sim -i data/ > results/test.history
+```
 
 
 #### 9. submit a job
 
-`sbatch ...`
+`sbatch submit.sh`
 
 
 ***
