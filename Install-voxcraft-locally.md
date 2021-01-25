@@ -19,10 +19,50 @@ voxcraft-viz demos/m190.history
 
 
 ***
+***
+
 
 # Install the simulator.
 
-## Docker
+
+## From source.
+
+#### 1. Clone voxcraft-sim from GitHub
+
+`git clone https://github.com/voxcraft/voxcraft-sim.git --recurse-submodules`
+
+Note: The above works for git versions 2.13+. For versions 1.9 to 2.12 use `--recursive` or for any version of git you can use 
+
+```
+git clone https://github.com/voxcraft/voxcraft-sim.git
+cd voxcraft-sim
+git submodule update --init --recursive
+```
+
+
+#### 2. Build voxcraft-sim:
+
+```
+cd voxcraft-sim
+mkdir build
+cd build
+cmake ..
+make -j 10
+```
+
+#### 3. Run a demo:
+
+`./voxcraft-sim -i ../demos/basic/ > basic.history`
+
+
+#### 4. Copy the executables `voxcraft-sim` and `vx3_node_worker` to the folder in which you wish to use voxcraft-sim
+
+
+
+
+***
+
+## Using Docker.
 
 #### 1. Make your GPU visible:
 Install and configure the [nvidia-container-runtime](https://stackoverflow.com/questions/59691207/docker-build-with-nvidia-runtime) so that the voxcraft-sim makefile can find your GPU.
