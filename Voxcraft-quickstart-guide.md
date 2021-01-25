@@ -147,6 +147,8 @@ Chris F. says
 
 #### 2. Open ~/.bashrc 
 
+#### 3. Copy and paste the following at the bottom of the file:
+
 
 
 
