@@ -149,11 +149,11 @@ Chris F. says
 
 # Install the simulator on DeepGreen without Docker (alternative)
 
-## Adding build tools to your path
+## Adding build tools to your environment
 
 #### 1. Log into the VACC
 
-#### 2. Open ~/.bashrc (i.e. `nano ~/.bashrc`)
+#### 2. Open ~/.bashrc
 
 #### 3. Copy and paste the following at the bottom of the file:
 
