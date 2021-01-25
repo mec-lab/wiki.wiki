@@ -143,13 +143,13 @@ SSH into the cluster and load Singularity (this only needs to be done once).
 
 
 ...
-#### 23. Tips
+#### 10. Tips
 Chris F. says 
 > checkout singularity-hub such that your images will be built automatically and you can pull your singularity files from anywhere via singularity pull shub:your-repo/your-thing.
 
-# Install the simulator on DeepGreen without Docker (alternative)
+## Install the simulator on DeepGreen without Docker (alternative)
 
-## Adding build tools to your environment
+### Adding build tools to your environment
 
 #### 1. Log into the VACC
 
@@ -168,7 +168,7 @@ export CMAKE_CC_COMPILER=/users/s/l/sliu1/apps/bin/gcc
 
 #### 5. Log back in and check to make sure you have the correct tools. Type `c++ --version`. It should be 8.3.0.
 
-## Installing voxcraft-sim
+### Installing voxcraft-sim
 
 #### 1. Clone the repo
 
