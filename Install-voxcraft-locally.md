@@ -1,6 +1,4 @@
-# Install the simulator.
-
-## From source.
+## Install from source.
 
 #### 1. Clone voxcraft-sim from GitHub
 
@@ -33,9 +31,8 @@ make -j 10
 #### 4. Copy the executables `voxcraft-sim` and `vx3_node_worker` to the folder in which you wish to use voxcraft-sim
 
 
-
-
 ***
+
 
 ## Using Docker.
 
