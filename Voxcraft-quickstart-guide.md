@@ -16,7 +16,8 @@ sudo snap install voxcraft-viz
 
 Build the project following this [simple tutorial](InstallOnMac.md).
 
-### Run a demo.
+
+## Run a demo.
 
 There are several demos in the `demos` folder. To view one of those demos, use this command: 
 
