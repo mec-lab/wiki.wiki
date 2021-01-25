@@ -188,7 +188,8 @@ git submodule update --init --recursive
 
 #### 3. Once you have been assigned a node, you can build voxcraft-sim.
 
-```cd voxcraft-sim
+```
+cd voxcraft-sim
 mkdir build
 cd build
 cmake ..
