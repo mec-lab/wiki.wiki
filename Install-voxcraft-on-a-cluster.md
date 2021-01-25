@@ -2,16 +2,7 @@
 
 #### 1. Log into the cluster
 
-#### 2.
-
-#### 3. Check to make sure you have the correct tools. 
-
-Type `c++ --version`. 
-
-It should be 8.3.0.
-
-
-#### 4. Clone voxcraft-sim from GitHub
+#### 2. Clone voxcraft-sim from GitHub
 
 `git clone https://github.com/voxcraft/voxcraft-sim.git --recurse-submodules`
 
@@ -23,18 +14,18 @@ cd voxcraft-sim
 git submodule update --init --recursive
 ```
 
-#### 5. Start an interactive session on DeepGreen
+#### 3. Start an interactive session on DeepGreen
 
 `srun --gres=gpu:1 --pty bash`
 
-#### 6. Use spack to switch to a later version of gcc and to load the boost library
+#### 4. Use spack to switch to a later version of gcc and to load the boost library
 
 ```
 spack load gcc@7.3.0
 spack load boost@1.67.0
 ```
 
-#### 7. Once you have been assigned a node, you can build voxcraft-sim.
+#### 5. Once you have been assigned a node, you can build voxcraft-sim.
 
 ```
 cd voxcraft-sim
@@ -44,20 +35,20 @@ cmake ..
 make -j 10
 ```
 
-#### 8. Run a demo
+#### 6. Run a demo
 
 `./voxcraft-sim -i ../demos/basic/ > basic.history`
 
 
-#### 9. Copy the executables `voxcraft-sim` and `vx3_node_worker` to the folder in which you wish to use voxcraft-sim
+#### 7. Copy the executables `voxcraft-sim` and `vx3_node_worker` to the folder in which you wish to use voxcraft-sim
 
 
 
-#### 10. Create a slurm script 
+#### 8. Create a slurm script 
 ....
 
 
-#### 11. submit a job
+#### 9. submit a job
 
 `sbatch ...`
 
