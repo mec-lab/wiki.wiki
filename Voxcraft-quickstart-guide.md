@@ -157,7 +157,8 @@ Chris F. says
 
 #### 3. Copy and paste the following at the bottom of the file:
 
-```export PATH=/users/s/l/sliu1/apps/bin:$PATH
+```
+export PATH=/users/s/l/sliu1/apps/bin:$PATH
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64/:/users/s/l/sliu1/apps/lib64
 export CMAKE_CXX_COMPILER=/users/s/l/sliu1/apps/bin/g++
 export CMAKE_CC_COMPILER=/users/s/l/sliu1/apps/bin/gcc
@@ -175,7 +176,8 @@ export CMAKE_CC_COMPILER=/users/s/l/sliu1/apps/bin/gcc
 
 Note: The above works for git versions 2.13+. For versions 1.9 to 2.12 use `--recursive` or for any version of git you can use 
 
-```git clone https://github.com/voxcraft/voxcraft-sim.git
+```
+git clone https://github.com/voxcraft/voxcraft-sim.git
 cd voxcraft-sim
 git submodule update --init --recursive
 ```
@@ -193,4 +195,9 @@ cmake ..
 make -j 10
 ```
 
+#### 4. Run a demo
+
+`./voxcraft-sim -i ../demos/basic/ > basic.history`
+
+#### 5. Copy the executables (`voxcraft-sim` and `vx3_node_worker`) to the folder in which you wish to use voxcraft-sim
 
