@@ -189,7 +189,14 @@ git submodule update --init --recursive
 
 `srun --gres=gpu:1 --pty bash`
 
-#### 3. Once you have been assigned a node, you can build voxcraft-sim.
+#### 3. Use spack to switch to a later version of gcc and to load the boost library
+
+```
+spack load gcc@7.3.0
+spack load boost@1.67.0
+```
+
+#### 4. Once you have been assigned a node, you can build voxcraft-sim.
 
 ```
 cd voxcraft-sim
@@ -199,8 +206,8 @@ cmake ..
 make -j 10
 ```
 
-#### 4. Run a demo
+#### 5. Run a demo
 
 `./voxcraft-sim -i ../demos/basic/ > basic.history`
 
-#### 5. Copy the executables `voxcraft-sim` and `vx3_node_worker` to the folder in which you wish to use voxcraft-sim
+#### 6. Copy the executables `voxcraft-sim` and `vx3_node_worker` to the folder in which you wish to use voxcraft-sim
