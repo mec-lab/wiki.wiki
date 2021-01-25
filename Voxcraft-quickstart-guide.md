@@ -17,6 +17,11 @@ sudo snap install voxcraft-viz
 Build the project following this [simple tutorial](InstallOnMac.md).
 
 
+#### 3. On Windows:
+
+On Win10, you can download the software [here](https://github.com/voxcraft/voxcraft-viz/raw/master/bin/voxcraft-viz-win10-x64.7z). 
+
+
 ## Run a demo!
 
 There are several demos in the `demos` folder. To view one of those demos, use this command: 
