@@ -1,6 +1,11 @@
 ## Building voxcraft-sim from source
 
-#### 1. Log into the cluster
+#### 1. Connect to cluster using SSH. For example:
+
+```
+user@mylaptop:~$ ssh yourNetID@vacc-user1.uvm.edu
+[yourNetID@bluemoon-user1 ~]$ ssh dg-user1
+```
 
 #### 2. Clone voxcraft-sim from GitHub
 
