@@ -25,7 +25,7 @@ spack load gcc@7.3.0
 spack load boost@1.67.0
 ```
 
-#### 5. Once you have been assigned a node, you can build voxcraft-sim.
+#### 5. Build voxcraft-sim.
 
 ```
 cd voxcraft-sim
