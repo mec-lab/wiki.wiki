@@ -147,16 +147,50 @@ SSH into the cluster and load Singularity (this only needs to be done once).
 Chris F. says 
 > checkout singularity-hub such that your images will be built automatically and you can pull your singularity files from anywhere via singularity pull shub:your-repo/your-thing.
 
-# Install the simulator on Deep Green without Docker (Alternative)
+# Install the simulator on DeepGreen without Docker (alternative)
 
-## Add build tools to your path
+## Adding build tools to your path
 
 #### 1. Log into the VACC
 
-#### 2. Open ~/.bashrc 
+#### 2. Open ~/.bashrc (i.e. `nano ~/.bashrc`)
 
 #### 3. Copy and paste the following at the bottom of the file:
 
+```export PATH=/users/s/l/sliu1/apps/bin:$PATH
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64/:/users/s/l/sliu1/apps/lib64
+export CMAKE_CXX_COMPILER=/users/s/l/sliu1/apps/bin/g++
+export CMAKE_CC_COMPILER=/users/s/l/sliu1/apps/bin/gcc
+```
 
+#### 4. Save and exit. Log out of the VACC.
+
+#### 5. Log back in and check to make sure you have the correct tools. Type `c++ --version`. It should be 8.3.0.
+
+## Installing voxcraft-sim
+
+#### 1. Clone the repo
+
+`git clone https://github.com/voxcraft/voxcraft-sim.git --recurse-submodules`
+
+Note: The above works for git versions 2.13+. For versions 1.9 to 2.12 use `--recursive` or for any version of git you can use 
+
+```git clone https://github.com/voxcraft/voxcraft-sim.git
+cd voxcraft-sim
+git submodule update --init --recursive
+```
+
+#### 2. Start an interactive session on DeepGreen
+
+`srun --gres=gpu:1 --pty bash`
+
+#### 3. Once you have been assigned a node, you can build voxcraft-sim.
+
+```cd voxcraft-sim
+mkdir build
+cd build
+cmake ..
+make -j 10
+```
 
 
