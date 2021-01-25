@@ -139,5 +139,14 @@ SSH into the cluster and load Singularity (this only needs to be done once).
 Chris F. says 
 > checkout singularity-hub such that your images will be built automatically and you can pull your singularity files from anywhere via singularity pull shub:your-repo/your-thing.
 
+# Install the simulator on Deep Green without Docker (Alternative)
+
+## Add build tools to your path
+
+#### 1. Log into the VACC
+
+#### 2. Open ~/.bashrc 
+
+
 
 
