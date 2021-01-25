@@ -23,7 +23,13 @@ git submodule update --init --recursive
 
 `srun --gres=gpu:1 --pty bash`
 
-#### 4. Use spack to switch to a later version of gcc and to load the boost library
+If you're stuck here with some information such as:
+
+`srun: job 123456 queued and waiting for resources`
+
+It means all GPUs are busy running others' tasks, you will need to try this another time. You can use squeue to see the waiting queue. `Ctrl+C` to abort waiting.
+
+#### 4. Once you have been assigned a node, use spack to switch to a later version of gcc and to load the boost library
 
 ```
 spack load gcc@7.3.0
