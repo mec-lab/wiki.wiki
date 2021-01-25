@@ -1,10 +1,10 @@
 ## Building voxcraft-sim from source
 
-#### 1. Connect to cluster using SSH. For example:
+#### 1. Connect to cluster using SSH. For example, the following is how to connect to the DeepGreen cluster at UVM:
 
 ```
 user@mylaptop:~$ ssh yourNetID@vacc-user1.uvm.edu
-[yourNetID@bluemoon-user1 ~]$ ssh dg-user1
+[yourNetID@vacc-user1 ~]$ ssh dg-user1
 ```
 
 #### 2. Clone voxcraft-sim from GitHub
@@ -19,7 +19,7 @@ cd voxcraft-sim
 git submodule update --init --recursive
 ```
 
-#### 3. Start an interactive session on DeepGreen
+#### 3. Start an interactive session
 
 `srun --gres=gpu:1 --pty bash`
 
