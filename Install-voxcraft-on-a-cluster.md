@@ -57,7 +57,7 @@ make -j 10
 
 #### 8. Create a slurm script 
 
-Here is an example script called `submit.sh`. For more information on writing/submitting jobs on DeepGreen see [here](https://www.uvm.edu/vacc/kb/knowledge-base/write-submit-job-deepgreen/).
+Here is an example script called `slurm_script.sh`. For more information on writing/submitting jobs on DeepGreen see [here](https://www.uvm.edu/vacc/kb/knowledge-base/write-submit-job-deepgreen/).
 
 ```
 #!/bin/bash
@@ -86,9 +86,9 @@ time ./voxcraft-sim -i data/ -o test_results.xml > test.history
 ```
 
 
-#### 9. submit a job
+#### 9. Submit a job
 
-`sbatch submit.sh`
+`sbatch slurm_script.sh`
 
 
 ***
