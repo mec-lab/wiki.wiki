@@ -1,8 +1,8 @@
 ## Install the simulator.
 
-#### [1. On your local machine.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-locally)
+#### 1. [On your local machine.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-locally)
 
-#### [2. On a cluster.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-on-a-cluster)
+#### 2. [On a cluster.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-on-a-cluster)
 
 
 ## Install the visualizer.
