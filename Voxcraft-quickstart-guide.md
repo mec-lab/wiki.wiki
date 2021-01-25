@@ -64,15 +64,24 @@ Note when you exit your container will live on.
 Read about starting and attaching to containers to get back into your environment (running again will cause a new image to be built and anything you did will not be there).
 
 
-## Using Docker without sudo (e.g. on Deepgreen) (Deepgreen currently doesn't support docker, need to be updated)
+## Using Docker without sudo (e.g. on Deepgreen)
 
 #### 1. Install Singularity 
 
-Install Singularity version 3+ on your local machine, version 2 has a known issue that makes it incompatible with many versions of Ubuntu.
+Install Singularity version 3+ on your local machine (how?), version 2 has a known issue that makes it incompatible with many versions of Ubuntu.
 
 When dropping into a docker container you have root privileges and thus very often essential items like miniconda are installed in /root and other protected directories. 
 
-When using Singularity you are the same unprivileged user you are in your environment (this is why it's used instead of Docker on security conscious HPC clusters). 
+When using Singularity you are the same unprivileged user you are in your environment (this is why it's used instead of Docker on security conscious HPC clusters).
+
+To find the newer version of Singularity installed on Deep Green, please use spack, the HPC package manager:
+
+```
+$ module load spack/spack-(now tab twice to see all spack versions on the server, and pick the newer one, in our case, 0.15.4)
+$ spack load singularity(now tab twice to see the versions on server, and pick the version you want, in our case, 3.5.3)
+$ singularity --version
+singularity version 3.5.3
+```
 
 Obviously this creates a problem if you wish to modify items in a protected folder, in our case voxcraft-sim or miniconda packages. 
 
@@ -88,7 +97,6 @@ From: voxcraft-sim
 %post
     chmod -R o+rX /root
 ```
-
 This assumes you named your image voxcraft-sim as per the instructions. 
 All it's doing is changing the permissions of the root dir.
 
