@@ -1,5 +1,12 @@
 ## Install from source.
 
+#### 0. Requirements
+
+CMake >= 3.16
+G++ == 7 or 8
+CUDA == 10.1
+Boost == 1.73.0
+
 #### 1. Clone voxcraft-sim from GitHub
 
 `git clone https://github.com/voxcraft/voxcraft-sim.git --recurse-submodules`
