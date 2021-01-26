@@ -19,6 +19,14 @@ cd voxcraft-sim
 git submodule update --init --recursive
 ```
 
+Note: If you want to switch to a development branch before building, run the following after cloning:
+
+```
+cd voxcraft-sim
+git checkout dev-branch
+git submodule update --init
+```
+
 #### 3. Start an interactive session
 
 `srun --gres=gpu:1 --pty bash`
@@ -92,38 +100,6 @@ time ./voxcraft-sim -i data/ -o test_results.xml > test.history
 
 `sbatch slurm_script.sh`
 
-#### 10. If you switch to a development branch before building (for example `dev-sida-growth` as in this case) and get and error after running `cmake ..` that looks something like:
-
-```
-CMake Error at CMakeLists.txt:25 (add_subdirectory):
- The source directory
-  /users/c/s/csgrasso/scratch/voxcraft-sim/3rdparty/halloc
- does not contain a CMakeLists.txt file.
-CMake Error at CMakeLists.txt:29 (find_package):
- Could not find a package configuration file provided by "Thrust" with any
- of the following names:
-  ThrustConfig.cmake
-  thrust-config.cmake
- Add the installation prefix of "Thrust" to CMAKE_PREFIX_PATH or set
- "Thrust_DIR" to a directory containing one of the above files. If "Thrust"
- provides a separate development package or SDK, be sure it has been
- installed.
--- Configuring incomplete, errors occurred!
-```
-
-Then...
-
-Note: I tried to update the submodules with `git submodules update --init --recursive` and got the following error:
-
-```
-fatal: reference is not a tree: fa789aa1eaffb88c0175b7f31d91148ff6fcb943
-Unable to checkout 'fa789aa1eaffb88c0175b7f31d91148ff6fcb943' in submodule path '3rdparty/thrust/dependencies/cub'
-Failed to recurse into submodule path '3rdparty/thrust'
-```
-
-I think because `3rdparty/thrust` has been modified? 
-
-@skriegman @liusida
 ***
 
 
