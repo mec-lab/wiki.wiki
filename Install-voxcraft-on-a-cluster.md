@@ -32,8 +32,10 @@ It means all GPUs are busy running others' tasks, you will need to try this anot
 #### 4. Once you have been assigned a node, use spack to switch to a later version of gcc and to load the boost library
 
 ```
-spack load gcc@7.3.0
-spack load boost@1.67.0
+$ module load spack/spack-(now tab twice to see all spack versions on the server, and pick the newer one, in our case, 0.15.4)
+$ spack load gcc@7.3.0
+$ spack load boost@1.67.0
+$ spack load cmake@3.17.3
 ```
 
 #### 5. Build voxcraft-sim
