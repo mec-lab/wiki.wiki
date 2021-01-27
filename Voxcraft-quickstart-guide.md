@@ -4,6 +4,7 @@
 
 #### 2. [On a cluster.](https://github.com/mec-lab/wiki/wiki/Install-voxcraft-on-a-cluster)
 
+#### 3. [Trouble Shooting.](Voxcraft-Trouble-Shooting)
 
 ## Install the visualizer.
 
