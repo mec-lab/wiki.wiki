@@ -24,7 +24,7 @@ Note: If you want to switch to a development branch before building, run the fol
 ```
 cd voxcraft-sim
 git checkout dev-branch
-git submodule update --init
+git submodule update --init --recursive
 ```
 
 #### 3. Start an interactive session
