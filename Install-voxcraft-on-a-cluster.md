@@ -48,6 +48,22 @@ $ spack load boost@1.67.0
 $ spack load cmake@3.17.3
 ```
 
+Note: If you see a message when trying `spack load ...` such as 
+
+```
+==> Error: `spack module loads -m tcl` has moved. Use these commands instead:
+
+	$ spack module tcl loads --input-only gcc@7.3.0
+```
+
+then use the suggestion:
+
+```
+$ spack module tcl loads --input-only gcc@7.3.0
+$ spack module tcl loads --input-only boost@1.67.0
+$ spack module tcl loads --input-only cmake@3.17.3
+```
+
 #### 5. Build voxcraft-sim
 
 ```
