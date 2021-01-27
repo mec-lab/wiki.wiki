@@ -43,25 +43,10 @@ It means all GPUs are busy running others' tasks, you will need to try this anot
 
 ```
 $ module load spack/spack-(now tab twice to see all spack versions on the server, and pick the newer one, in our case, 0.15.4)
+$ . $SPACK_ROOT/share/spack/setup-env.sh # Deep Green need this to correct the env
 $ spack load gcc@7.3.0
 $ spack load boost@1.67.0
 $ spack load cmake@3.17.3
-```
-
-Note: If you see a message when trying `spack load ...` such as 
-
-```
-==> Error: `spack module loads -m tcl` has moved. Use these commands instead:
-
-	$ spack module tcl loads --input-only gcc@7.3.0
-```
-
-then use the suggestion:
-
-```
-$ spack module tcl loads --input-only gcc@7.3.0
-$ spack module tcl loads --input-only boost@1.67.0
-$ spack module tcl loads --input-only cmake@3.17.3
 ```
 
 #### 5. Build voxcraft-sim
