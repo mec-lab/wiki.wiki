@@ -29,7 +29,9 @@ git submodule update --init --recursive
 
 #### 3. Start an interactive session
 
-`srun --gres=gpu:1 --pty bash`
+`srun -p dg-jup -t 0-1 --gres=gpu:1 --pty bash`
+
+To request a single gpu for 1 hour in the dg-jup partition.
 
 If you're stuck here with some information such as:
 
