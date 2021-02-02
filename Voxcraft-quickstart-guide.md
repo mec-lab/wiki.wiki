@@ -15,7 +15,7 @@ sudo snap install voxcraft-viz
 
 #### 2. On Mac:
 
-Build the project following this [simple tutorial](InstallOnMac.md).
+Build the project following this [simple tutorial](https://github.com/voxcraft/voxcraft-viz/blob/master/InstallOnMac.md).
 
 
 #### 3. On Windows:
